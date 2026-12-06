@@ -21,12 +21,12 @@ pip install qphy
 
 Numerical tools for simulating quantum dynamics on finite-dimensional phase space.
 
-* [floquet](floquet.md)
-* [husimi](husimi.md)
-* [entropy](entropy.md)
-* [state](state.md)
-* [transform](transform.md)
-* [translate](translate.md)
+* [floquet](https://github.com/dgeorgekurian/qphy/wiki//floquet.md)
+* [husimi](https://github.com/dgeorgekurian/qphy/wiki//husimi.md)
+* [entropy](https://github.com/dgeorgekurian/qphy/wiki//entropy.md)
+* [state](https://github.com/dgeorgekurian/qphy/wiki//state.md)
+* [transform](https://github.com/dgeorgekurian/qphy/wiki//transform.md)
+* [translate](https://github.com/dgeorgekurian/qphy/wiki//translate.md)
 
 <!-- AUTO-GENERATED: END -->
 
