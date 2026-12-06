@@ -6,13 +6,13 @@ Supports both pure states and density matrices.
 
 <a id="qphy.husimi.husimi"></a>
 
-### qphy.husimi.husimi(psi, psiH=None, alpha=0, beta=0, qBasis=True, sparseThreshold=0.001, sample=1, q_idx=None, p_idx=None)
+### qphy.husimi.husimi(psi, ker=None, alpha=0, beta=0, qBasis=True, sample=1, q_idx=None, p_idx=None)
 
 Compute the Husimi distribution of a quantum state.
 
 * **Parameters:**
   * **psi** (*ndarray* *of* *shape* *(**N* *,* *) or*  *(**N* *,* *N* *)*) – Quantum state vector or density matrix.
-  * **psiH** (*ndarray* *or* *scipy.sparse matrix* *,* *optional*) – 
+  * **ker** (*ndarray* *or* *scipy.sparse matrix* *,* *optional*) – 
 
     Fiducial (coherent) state or precomputed sparse set of translated fiducial states used as kernels for the Husimi distribution. Supported representations include:
     - ndarray of shape (N,): a single fiducial state.
@@ -20,13 +20,13 @@ Compute the Husimi distribution of a quantum state.
   * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. Both are dimensionless and lie in the interval [0, 1).
   * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. Both are dimensionless and lie in the interval [0, 1).
   * **qBasis** (*bool* *,* *optional*) – If True, interpret the input state in the position basis. Otherwise, interpret it in the momentum basis.
-  * **sparseThreshold** (*float* *,* *optional*) – Threshold used to discard sufficiently small components when constructing sparse fiducial states.
   * **sample** (*int* *,* *optional*) – Sampling stride for the phase-space grid. A value of 1 uses the full grid.
   * **q_idx** (*array_like* *,* *optional*) – Explicit position and momentum grid indices at which to evaluate the Husimi distribution. If supplied, these determine the phase-space sampling and override sample.
   * **p_idx** (*array_like* *,* *optional*) – Explicit position and momentum grid indices at which to evaluate the Husimi distribution. If supplied, these determine the phase-space sampling and override sample.
 * **Returns:**
-  * **Hpq** (*ndarray of shape (Ns_p, Ns_q)*) – Husimi distribution, with momentum indices along rows and position indices along columns.
-  * **psiH** (*scipy.sparse matrix*) – Translated fiducial states used in the calculation.
+  **Hpq** – Husimi distribution, with momentum indices along rows and position indices along columns
+* **Return type:**
+  ndarray of shape (Ns_p, Ns_q)
 
 ### Notes
 
@@ -40,31 +40,17 @@ For a density matrix ρ, the corresponding expression is:
 
 The output convention is Hpq[p_index, q_index]
 
-Precomputed fiducial states are checked for compatible dimensions. Their compatibility with alpha, beta, qBasis, and the requested sampling grid cannot be inferred from their shape alone.
-
 ### Examples
 
 Compute the Husimi distribution of psi:
 
 ```pycon
->>> Hpq, psiH = husimi(psi, alpha=0.2, beta=0.1)
+>>> Hpq = husimi(psi, alpha=0.2, beta=0.1)
 ```
 
 Reuse the precomputed fiducial states in subsequent calculations:
 
 ```pycon
->>> Hpq, _ = husimi(psi, psiH=psiH, alpha=0.2, beta=0.1)
-```
-
-Restrict the calculation to a downsampled phase-space grid:
-
-```pycon
->>> Hpq, _ = husimi(psi, alpha=0.2, beta=0.1, sample=5)
-```
-
-Evaluate the Husimi distribution on explicitly specified grids:
-
-```pycon
->>> Hpq, _ = husimi(psi, alpha=0.2, beta=0.1,
-...     q_idx=np.arange(0, N, 5), p_idx=np.arange(0, N, 3))
+>>> kerGrid = kernel(N, alpha=0.2, beta=0.1)
+>>> Hpq = husimi(psi, ker=kerGrid)
 ```
