@@ -1,4 +1,4 @@
-# Floquet
+# floquet
 
 Construct and evolve quantum Floquet operators for kicked maps.
 
