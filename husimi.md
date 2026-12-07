@@ -54,3 +54,52 @@ Reuse the precomputed fiducial states in subsequent calculations:
 >>> kerGrid = kernel(N, alpha=0.2, beta=0.1)
 >>> Hpq = husimi(psi, ker=kerGrid)
 ```
+
+<a id="qphy.husimi.kernel"></a>
+
+### qphy.husimi.kernel(N, ker=None, alpha=0, beta=0, qBasis=True, sample=1, q_idx=None, p_idx=None)
+
+Generate a matrix of coherent states centred at each (sampled) phase-space point.
+
+* **Parameters:**
+  * **N** (*int*) – Hilbert space dimension
+  * **ker** (*ndarray* *of* *shape* *(**N* *,* *)* *,* *optional*) – Fiducial (coherent) state centred at q=0, p=0
+  * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. Both are dimensionless and lie in the interval [0, 1).
+  * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. Both are dimensionless and lie in the interval [0, 1).
+  * **qBasis** (*bool* *,* *optional*) – If True, interpret the input state in the position basis. Otherwise, interpret it in the momentum basis.
+  * **sample** (*int* *,* *optional*) – Sampling stride for the phase-space grid. A value of 1 uses the full grid.
+  * **q_idx** (*array_like* *,* *optional*) – Explicit position and momentum grid indices at which to evaluate the Husimi distribution. If supplied, these determine the phase-space sampling and override sample.
+  * **p_idx** (*array_like* *,* *optional*) – Explicit position and momentum grid indices at which to evaluate the Husimi distribution. If supplied, these determine the phase-space sampling and override sample.
+* **Returns:**
+  **kerGrid** – matrix of coherent states centred at each (sampled) phase-space point
+* **Return type:**
+  scipy.sparse matrix of shape (Ns_p \* Ns_q, N)
+
+### Notes
+
+This function is purely designed to pre-compute kernel for use in husimi() function, thus speeding up execution that involves multiple husimi() calls.
+
+### Examples
+
+```pycon
+>>> kerGrid = kernel(N, alpha=0.2, beta=0.1)
+```
+
+Reuse the precomputed fiducial state in subsequent calculations:
+
+```pycon
+>>> kerGrid = kernel(N, ker=ker, alpha=0.2, beta=0.1)
+```
+
+Restrict the calculation to a downsampled phase-space grid:
+
+```pycon
+>>> kerGrid = kernel(N, alpha=0.2, beta=0.1, sample=5)
+```
+
+Restrict the calculation to an explicitly specified grid:
+
+```pycon
+>>> kerGrid = kernel(N, alpha=0.2, beta=0.1,
+...     q_idx=np.arange(0, N, 5), p_idx=np.arange(0, N, 3))
+```
