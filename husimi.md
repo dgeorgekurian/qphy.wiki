@@ -4,19 +4,24 @@ Compute Husimi distributions of quantum states on finite-dimensional phase space
 
 Supports both pure states and density matrices.
 
+### Contents
+
+- [husimi](#qphy.husimi.husimi)
+- [kernel](#qphy.husimi.kernel)
+
 <a id="qphy.husimi.husimi"></a>
 
-### qphy.husimi.husimi(psi, ker=None, alpha=0, beta=0, qBasis=True, sample=1, q_idx=None, p_idx=None)
+## qphy.husimi.husimi(psi, ker=None, alpha=0, beta=0, qBasis=True, sample=1, q_idx=None, p_idx=None)
 
 Compute the Husimi distribution of a quantum state.
 
 * **Parameters:**
-  * **psi** (*ndarray* *of* *shape* *(**N* *,* *) or*  *(**N* *,* *N* *)*) – Quantum state vector or density matrix.
+  * **psi** (ndarray of shape `(N,)` or `(N, N)`) – Quantum state vector or density matrix.
   * **ker** (*ndarray* *or* *scipy.sparse matrix* *,* *optional*) – 
 
     Fiducial (coherent) state or precomputed sparse set of translated fiducial states used as kernels for the Husimi distribution. Supported representations include:
-    - ndarray of shape (N,): a single fiducial state.
-    - Sparse matrix of shape (Ns_p \* Ns_q, N): sparse translated fiducial states.
+    - ndarray of shape `(N,)`: a single fiducial state.
+    - Sparse matrix of shape `(Ns_p * Ns_q, N)`: sparse translated fiducial states.
   * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. Both are dimensionless and lie in the interval [0, 1).
   * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. Both are dimensionless and lie in the interval [0, 1).
   * **qBasis** (*bool* *,* *optional*) – If True, interpret the input state in the position basis. Otherwise, interpret it in the momentum basis.
@@ -26,7 +31,7 @@ Compute the Husimi distribution of a quantum state.
 * **Returns:**
   **Hpq** – Husimi distribution, with momentum indices along rows and position indices along columns
 * **Return type:**
-  ndarray of shape (Ns_p, Ns_q)
+  ndarray of shape `(Ns_p, Ns_q)`
 
 ### Notes
 
@@ -57,13 +62,13 @@ Reuse the precomputed fiducial states in subsequent calculations:
 
 <a id="qphy.husimi.kernel"></a>
 
-### qphy.husimi.kernel(N, ker=None, alpha=0, beta=0, qBasis=True, sample=1, q_idx=None, p_idx=None)
+## qphy.husimi.kernel(N, ker=None, alpha=0, beta=0, qBasis=True, sample=1, q_idx=None, p_idx=None)
 
 Generate a matrix of coherent states centred at each (sampled) phase-space point.
 
 * **Parameters:**
   * **N** (*int*) – Hilbert space dimension
-  * **ker** (*ndarray* *of* *shape* *(**N* *,* *)* *,* *optional*) – Fiducial (coherent) state centred at q=0, p=0
+  * **ker** (ndarray of shape `(N,)`, optional) – Fiducial (coherent) state centred at `q=0, p=0`
   * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. Both are dimensionless and lie in the interval [0, 1).
   * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. Both are dimensionless and lie in the interval [0, 1).
   * **qBasis** (*bool* *,* *optional*) – If True, interpret the input state in the position basis. Otherwise, interpret it in the momentum basis.
@@ -73,11 +78,11 @@ Generate a matrix of coherent states centred at each (sampled) phase-space point
 * **Returns:**
   **kerGrid** – matrix of coherent states centred at each (sampled) phase-space point
 * **Return type:**
-  scipy.sparse matrix of shape (Ns_p \* Ns_q, N)
+  scipy.sparse matrix of shape `(Ns_p * Ns_q, N)`
 
 ### Notes
 
-This function is purely designed to pre-compute kernel for use in husimi() function, thus speeding up execution that involves multiple husimi() calls.
+This function is purely designed to pre-compute kernel for use in `husimi.husimi` function, thus speeding up execution that involves multiple `husimi.husimi` calls.
 
 ### Examples
 

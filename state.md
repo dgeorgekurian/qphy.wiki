@@ -2,16 +2,21 @@
 
 Generate special quantum states for finite-dimensional quantum systems. eg: coherent state, Haar-random state
 
+### Contents
+
+- [coherent](#qphy.state.coherent)
+- [haar](#qphy.state.haar)
+
 <a id="qphy.state.coherent"></a>
 
-### qphy.state.coherent(N, alpha=0, beta=0, qBasis=True, dn=0, dm=0, dtype=<class 'numpy.complex128'>, geo=0)
+## qphy.state.coherent(N, alpha=0, beta=0, qBasis=True, dn=0, dm=0, dtype=<class 'numpy.complex128'>, geo=0)
 
 Generate a coherent state from the ground state of a discrete Harper Hamiltonian.
 
 * **Parameters:**
   * **N** (*int*) – Hilbert-space dimension.
-  * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. 0 ≤ alpha, beta < 1
-  * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. 0 ≤ alpha, beta < 1
+  * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. `0 ≤ alpha, beta < 1`
+  * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. `0 ≤ alpha, beta < 1`
   * **qBasis** (*bool* *,* *optional*) – If True, return the state in the position basis. Otherwise, return it in the momentum basis.
   * **dn** (*int* *,* *optional*) – position and momentum indices, respectively on which the coherent state is to be centred.
   * **dm** (*int* *,* *optional*) – position and momentum indices, respectively on which the coherent state is to be centred.
@@ -20,12 +25,12 @@ Generate a coherent state from the ground state of a discrete Harper Hamiltonian
 * **Returns:**
   Normalized coherent state.
 * **Return type:**
-  ndarray of shape (N,)
+  ndarray of shape `(N,)`
 
 ### Notes
 
 - The coherent state is obtained from the ground state of a discrete Harper Hamiltonian.
-- For cylinder geometry (geo=1), the state is represented in the momentum basis and alpha is set to zero.
+- For cylinder geometry (`geo=1`), the state is represented in the momentum basis and alpha is set to zero.
 - The parameters dn and dm specify indices at which the coherent state has to be centred.
 
 ### Examples
@@ -36,18 +41,18 @@ Generate a coherent state from the ground state of a discrete Harper Hamiltonian
 
 <a id="qphy.state.haar"></a>
 
-### qphy.state.haar(N, rng=None, seed=None)
+## qphy.state.haar(N, rng=None, seed=None)
 
 Generate a Haar-random normalized pure quantum state.
 
 * **Parameters:**
   * **N** (*int*) – Hilbert-space dimension.
-  * **rng** (*numpy.random.Generator* *,* *optional*) – Random number generator. If supplied, this takes precedence over seed.
-  * **seed** (*int* *or* *None* *,* *optional*) – Seed used to initialize the random number generator. If neither rng nor seed is supplied, the default seed is 42.
+  * **rng** (*numpy.random.Generator* *,* *optional*) – Random number generator. If supplied, this takes precedence over `seed`
+  * **seed** (*int* *or* *None* *,* *optional*) – Seed used to initialize the random number generator. If neither `rng` nor `seed` is supplied, the default seed is 42.
 * **Returns:**
   Normalized complex state vector sampled from the Haar measure.
 * **Return type:**
-  ndarray of shape (N,)
+  ndarray of shape `(N,)`
 
 ### Notes
 

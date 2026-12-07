@@ -4,17 +4,22 @@ Compute information-theoretic entropies for quantum and classical states.
 
 This module provides functions for various entropy measures. All functions use natural logarithm (base e) by default and support an optional logarithm base. Normalization of input probability / density is assumed, but not enforced.
 
+### Contents
+
+- [neumann](#qphy.entropy.neumann)
+- [shannon](#qphy.entropy.shannon)
+
 <a id="qphy.entropy.neumann"></a>
 
-### qphy.entropy.neumann(rho, base=None)
+## qphy.entropy.neumann(rho, base=None)
 
 Compute the von Neumann entropy of a density matrix.
 
 * **Parameters:**
-  * **rho** (*ndarray* *of* *shape* *(**N* *,* *N* *)*) – Density matrix of the quantum system.
+  * **rho** (ndarray of shape `(N, N)`) – Density matrix of the quantum system.
   * **base** (*float* *or* *None* *,* *optional*) – Logarithm base. If None, use the natural logarithm. Use base=2 for entropy in bits.
 * **Returns:**
-  Von Neumann entropy, S(ρ) = −Tr(ρ log ρ), evaluated using the eigenvalues of the density matrix.
+  Von Neumann entropy, `S(ρ) = −Tr(ρ log ρ)`, evaluated using the eigenvalues of the density matrix.
 * **Return type:**
   float
 
@@ -33,7 +38,7 @@ Compute the von Neumann entropy of a density matrix.
 
 <a id="qphy.entropy.shannon"></a>
 
-### qphy.entropy.shannon(x, base=None)
+## qphy.entropy.shannon(x, base=None)
 
 Compute the Shannon entropy of a probability distribution.
 
@@ -41,7 +46,7 @@ Compute the Shannon entropy of a probability distribution.
   * **x** (*ndarray*) – Probability distribution. Can have any shape.
   * **base** (*float* *or* *None* *,* *optional*) – Logarithm base. If None, use the natural logarithm. Use base=2 for entropy in bits.
 * **Returns:**
-  Shannon entropy, H(x) = −Σᵢ xᵢ log(xᵢ).
+  Shannon entropy, `H(x) = −Σᵢ xᵢ log(xᵢ)`
 * **Return type:**
   float
 
