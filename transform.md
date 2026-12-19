@@ -13,23 +13,24 @@ Implements discrete Fourier transformations using FFT with quasiperiodic boundar
 
 <a id="qphy.transform.p2q"></a>
 
-## qphy.transform.p2q(x, alpha=0, beta=0, optr=False, pre=None, post=None)
+## qphy.transform.p2q(x, alpha=0, beta=0, optr=False, pre=None, post=None, n_sys=1)
 
 Transform a quantum state or operator from momentum to position representation.
 
 * **Parameters:**
-  * **x** (*ndarray*) – Input state or operator in 1D or 2D system. `optr=False`: state of shape `(N,)` or `(N1,N2)` `optr=True` : operator of shape `(N,N)` or `(N1,N2,N1,N2)`
+  * **x** (*ndarray*) – Input state or operator in a single or multi-partite system. `n_sys=1, optr=False`: state of shape `(N,)` or `(N,M)` `n_sys=1, optr=True` : operator of shape `(N,N)` `n_sys=2, optr=False`: state of shape `(N1,N2)` `n_sys=2, optr=True` : operator of shape `(N1,N2,N1,N2)`
   * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively (`0 ≤ alpha, beta < 1`). For 2D systems, pass a length-2 sequence or a scalar (which broadcasts to both axes).
   * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively (`0 ≤ alpha, beta < 1`). For 2D systems, pass a length-2 sequence or a scalar (which broadcasts to both axes).
   * **optr** (*bool* *,* *optional*) – If True, interpret x as an operator and transform both its row and column indices.
   * **pre** (*ndarray* *,* *optional*) – Precomputed phase factors applied before and after the inverse Fourier transformation, respectively. Use `p2q_phase()` to compute it.
   * **post** (*ndarray* *,* *optional*) – Precomputed phase factors applied before and after the inverse Fourier transformation, respectively. Use `p2q_phase()` to compute it.
+  * **n_sys** (*int* *,* *optional*) – Number of subsytems. That is n_sys should 2 for bi-partite systems, 3 for tripartite systems and so on
 * **Returns:**
   Transformed state or operator.
 
-  Supported state shapes: - `(N,)` for a single state. - `(N1, N2)` for a bipartite state.
+  Supported state shapes: - `(N,)` for a single state. - `(N1, N2)` for a bi-partite state.
 
-  Supported operator shapes: - `(N, N)` for a single-system operator. - `(N1, N2, N1, N2)` for a bipartite operator.
+  Supported operator shapes: - `(N, N)` for a single-system operator. - `(N1, N2, N1, N2)` for a bi-partite operator.
 * **Return type:**
   ndarray
 
@@ -51,10 +52,10 @@ Basis transformation for 1D system state:
 >>> psi_q = p2q(psi_p, alpha=0.2, beta=0.1)
 ```
 
-Basis transformation for a bipartite state:
+Basis transformation for a bi-partite state:
 
 ```pycon
->>> psi_q = p2q(psi_p, alpha=[0.2,0.3], beta=[0.1,0.5])
+>>> psi_q = p2q(psi_p, alpha=[0.2,0.3], beta=[0.1,0.5], n_sys=2)
 ```
 
 Pre-compute phases and evolve psi0 (faster for algorithm which involves multiple function calls):
@@ -86,23 +87,24 @@ These phase factors account for the quasiperiodic boundary conditions in the dis
 
 <a id="qphy.transform.q2p"></a>
 
-## qphy.transform.q2p(x, alpha=0, beta=0, optr=False, pre=None, post=None)
+## qphy.transform.q2p(x, alpha=0, beta=0, optr=False, pre=None, post=None, n_sys=1)
 
 Transform a quantum state or operator from position to momentum representation.
 
 * **Parameters:**
-  * **x** (*ndarray*) – Input state or operator in 1D or 2D system. `optr=False`: state of shape `(N,)` or `(N1,N2)` `optr=True` : operator of shape `(N,N)` or `(N1,N2,N1,N2)`.
+  * **x** (*ndarray*) – Input state or operator in a single or multi-partite system. `n_sys=1, optr=False`: state of shape `(N,)` or `(N,M)` `n_sys=1, optr=True` : operator of shape `(N,N)` `n_sys=2, optr=False`: state of shape `(N1,N2)` `n_sys=2, optr=True` : operator of shape `(N1,N2,N1,N2)`
   * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively (`0 ≤ alpha, beta < 1`). For 2D systems, pass a length-2 sequence or a scalar (which broadcasts to both axes).
   * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively (`0 ≤ alpha, beta < 1`). For 2D systems, pass a length-2 sequence or a scalar (which broadcasts to both axes).
   * **optr** (*bool* *,* *optional*) – If True, interpret `x` as an operator and transform both its row and column indices.
   * **pre** (*ndarray* *,* *optional*) – Precomputed phase factors applied before and after the Fourier transformation, respectively. Use `q2p_phase()` to compute it.
   * **post** (*ndarray* *,* *optional*) – Precomputed phase factors applied before and after the Fourier transformation, respectively. Use `q2p_phase()` to compute it.
+  * **n_sys** (*int* *,* *optional*) – Number of subsytems. That is n_sys should 2 for bi-partite systems, n for n-partite systems.
 * **Returns:**
   Transformed state or operator.
 
-  Supported state shapes: - `(N,)` for a single state. - `(N1, N2)` for a bipartite state.
+  Supported state shapes: - `(N,)` for a single state. - `(N1, N2)` for a bi-partite state.
 
-  Supported operator shapes: - `(N, N)` for a single-system operator. - `(N1, N2, N1, N2)` for a bipartite operator.
+  Supported operator shapes: - `(N, N)` for a single-system operator. - `(N1, N2, N1, N2)` for a bi-partite operator.
 * **Return type:**
   ndarray
 
@@ -124,10 +126,10 @@ Basis transformation for 1D system state:
 >>> psi_p = q2p(psi_q, alpha=0.2, beta=0.1)
 ```
 
-Basis transformation for a bipartite state:
+Basis transformation for a bi-partite state:
 
 ```pycon
->>> psi_p = q2p(psi_q, alpha=[0.2,0.3], beta=[0.1,0.5])
+>>> psi_p = q2p(psi_q, alpha=[0.2,0.3], beta=[0.1,0.5], n_sys=2)
 ```
 
 Pre-compute phases and evolve psi0 (faster for algorithm which involves multiple function calls):

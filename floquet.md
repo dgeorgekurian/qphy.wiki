@@ -17,8 +17,11 @@ Evolve a quantum state under repeated applications of a kicked map.
 
 * **Parameters:**
   * **psi0** (ndarray of shape `(N,)` or `(N, N)`) – Initial quantum state in the position basis. A two-dimensional array represents a bipartite state.
-  * **Uq** (ndarray of shape `(N, N)`) – Diagonal elements of kick evolution operator in position basis
-  * **Up** (ndarray of shape `(N, N)`) – Diagonal elements of free evolution operator in momentum basis
+  * **Uq** (ndarray of shape `(N,)` or `(N, N)`) – 
+
+    Diagonal elements of kick evolution operator in position basis.
+    : A two-dimensional array represents a bipartite state.
+  * **Up** (ndarray of shape `(N,)` or `(N, N)``) – Diagonal elements of free evolution operator in momentum basis. A two-dimensional array represents a bipartite state.
   * **dt** (*int* *,* *optional*) – Number of evolution steps. Positive values correspond to forward evolution and negative values to backward evolution.
   * **alpha** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. `0 ≤ alpha, beta < 1`
   * **beta** (*float* *,* *optional*) – Quasiperiodic boundary phases associated with the position and momentum representations, respectively. `0 ≤ alpha, beta < 1`

@@ -6,8 +6,35 @@ This module provides functions for various entropy measures. All functions use n
 
 ### Contents
 
+- [linear](#qphy.entropy.linear)
 - [neumann](#qphy.entropy.neumann)
+- [renyi](#qphy.entropy.renyi)
 - [shannon](#qphy.entropy.shannon)
+
+<a id="qphy.entropy.linear"></a>
+
+## qphy.entropy.linear(x)
+
+Compute the linear entropy of a probability distribution.
+
+* **Parameters:**
+  **x** (*ndarray*) – shape `(N,)` - Probability distribution (all positive and normalized) shape `(N,N)` - Positive, Hermitian (density) matrix
+* **Returns:**
+  Linear entropy, `Hₗ(p) = 1 − ∑ᵢ pᵢ²`
+* **Return type:**
+  float
+
+### Notes
+
+- The input is assumed to contain non-negative, normalized probabilities. Normalization is not performed internally.
+
+### Examples
+
+```pycon
+>>> x = np.array([0.5, 0.5])
+>>> qphy.entropy.linear(x)
+>>> qphy.entropy.linear(x=rho)
+```
 
 <a id="qphy.entropy.neumann"></a>
 
@@ -26,7 +53,6 @@ Compute the von Neumann entropy of a density matrix.
 ### Notes
 
 - The input density matrix is symmetrized before diagonalization to suppress small numerical deviations from hermiticity.
-- Eigenvalues are clipped to the interval [0, 1], and values below a numerical threshold are discarded.
 - The density matrix is assumed to be normalized, positive semidefinite and square.
 
 ### Examples
@@ -34,6 +60,35 @@ Compute the von Neumann entropy of a density matrix.
 ```pycon
 >>> rho = np.diag([0.5, 0.5])
 >>> qphy.entropy.neumann(rho, base=2)
+```
+
+<a id="qphy.entropy.renyi"></a>
+
+## qphy.entropy.renyi(x, order=2, base=None)
+
+Compute the Renyi-n entropy of a probability distribution.
+
+* **Parameters:**
+  * **x** (*ndarray*) – shape `(N,)` - Probability distribution (all positive and normalized) shape `(N,N)` - Positive, Hermitian (density) matrix
+  * **order** (*float* *,* *optional*) – Should be `≥ 0` Order of Renyi entropy to compute. Renyi-2 entropy is computed by default if left unspecified
+  * **base** (*float* *or* *None* *,* *optional*) – Logarithm base. If None, use the natural logarithm. Use base=2 for entropy in bits.
+* **Returns:**
+  Renyi-n entropy, `Hₙ(P) = (1 / (1 − n)) ln(∑ᵢ pᵢⁿ)`
+* **Return type:**
+  float
+
+### Notes
+
+- Values less than or equal to the numerical threshold are discarded before evaluating the entropy.
+- The input is assumed to contain non-negative, normalized probabilities. Normalization is not performed internally.
+
+### Examples
+
+```pycon
+>>> x = np.array([0.5, 0.5])
+>>> qphy.entropy.renyi(x, base=2)
+>>> qphy.entropy.renyi(x, order=3)
+>>> qphy.entropy.renyi(x=rho)
 ```
 
 <a id="qphy.entropy.shannon"></a>
